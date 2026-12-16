@@ -1,0 +1,7 @@
+# Sample strip
+
+Generated with the built-in image generation tool and encoded as [WebP](../public/sample.webp). The sample appears only before a session starts.
+
+## Prompt
+
+Photorealistic natural photography. Create a tall 1:2 aspect ratio contact sheet of EXACTLY FOUR equal-height horizontal black and white photobooth photographs stacked vertically, edge-to-edge with absolutely ZERO borders, no margins, no text, no graphics, no people. Each of the four photos is a 2:1 landscape photo of the same two adorable real cats posing together, always a beautiful solid black shorthaired cat on the left with luminous light eyes and a fluffy pure white cat on the right. Classic analog vintage photobooth, flash, medium gray pleated curtain background, rich contrast, detailed fluffy fur, subtle film grain. Tight head-and-shoulders framing, both faces big and expressive, both cats equally prominent, a little headroom for ears. Row 1: both looking directly into the camera, happy curious round eyes, a bit of space between their chests. Row 2: both turn sideways to touch noses in profile, eyes closed. Row 3: hilarious candid outtake, black cat yawning with tiny teeth visible, white cat sticking out the tip of its tongue facing the camera. Row 4: white cat leaning its head sleepily against the black cat, both peacefully dozing with eyes closed. Genuine spontaneous animal photography with distinct poses, no props or accessories, monochrome only. Perfectly aligned four same height photos filling entire canvas, one photo per quarter.

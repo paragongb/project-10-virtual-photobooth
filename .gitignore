@@ -1,0 +1,5 @@
+tools-temp/
+node_modules/
+data/
+.env
+*.log

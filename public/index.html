@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>other half — virtual photobooth</title>
+  <meta name="description" content="Four poses, one song, two cities. Take your half of a photo strip and send the other half to someone you love.">
+  <link rel="icon" href="/star.svg">
+  <link rel="preload" href="/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3.5 6.7h3L8.6 4h6.8l2.1 2.7h3c1 0 1.5.9 1.5 1.7v10c0 .9-.6 1.6-1.5 1.6h-17c-1 0-1.5-.7-1.5-1.6v-10c0-.8.5-1.7 1.5-1.7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.2.3l3.3-3.4a4.7 4.7 0 0 0-6.7-6.6l-2 2M14 11a5 5 0 0 0-7.2-.3l-3.3 3.4a4.7 4.7 0 0 0 6.7 6.6l2-2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5 19.5 12 7 19.5Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <main data-stage="home">
+    <section id="intro">
+      <header>
+        <div class="brand"><span>other half</span><img src="/star.svg" alt=""></div>
+        <h1>4 poses <br>1 song <br>2 cities</h1>
+      </header>
+      <div id="actions"></div>
+    </section>
+    <section id="middle" aria-label="Photo strip">
+      <div class="paper sample" id="paper"></div>
+    </section>
+    <section id="music" aria-label="Music">
+      <div id="lyrics">Last Christmas <br>I gave you my <br>heart</div>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="player">
+        <div class="record" aria-hidden="true"></div>
+        <div class="title">Last Christmas<small>Wham!</small></div>
+        <button class="round" id="play" aria-label="Play music"><svg><use href="#triangle"/></svg></button>
+      </div>
+      <audio id="song" preload="auto" src="/song.mp3"></audio>
+    </section>
+    <section id="aside" hidden></section>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog"><button class="round" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+    <img width="36" src="/star.svg" alt="">
+    <h2 id="help-title">How it works</h2>
+    <ol>
+      <li><b>Take your half.</b> Line up on the left. You’ll get a countdown for each of four poses, or you can choose four photos.</li>
+      <li><b>Send the link.</b> Your other half can see your poses and take the right side whenever they’re ready.</li>
+      <li><b>Keep the strip.</b> You can both open the same link to download the finished print.</li>
+    </ol>
+    <p>Anyone with the link can view the photos and complete an open strip. Links expire after 7 days, or 7 days after completion.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+  <input id="photos" type="file" accept="image/*" multiple hidden>
+  <div role="status" id="notice"></div>
+</body>
+</html>
