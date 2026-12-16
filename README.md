@@ -14,7 +14,15 @@ Open [the booth](http://127.0.0.1:3000). To try both roles locally, open the inv
 
 Run `npm test` to check the session API.
 
-## Share between two devices
+## Deploy on Vercel
+
+Import the repository root with the **Other** framework preset. The included `vercel.json` serves `public/index.html` and maps sharing requests to `api/strips.js`. Leave the build command blank.
+
+For invitations, connect [Upstash Redis](https://upstash.com/docs/redis/howto/vercelintegration) in Vercel Storage to this project for Production, then redeploy. The function uses the server-side `KV_REST_API_URL` and `KV_REST_API_TOKEN` variables, or their `UPSTASH_REDIS_REST_*` equivalents. Keep them private. The homepage and camera work without storage. Saving and opening invitations require it.
+
+Redis expires the encrypted strips after seven days, with a fresh seven days on completion. Vercel accepts up to 1.5 MiB per half in this app. The SQLite settings below apply only to local and self-hosted Node servers.
+
+## Share between two devices on a Node host
 
 Run one instance of the Node server behind a public HTTPS address. Both devices must reach the same server. A static host alone cannot handle the session API. Start the first session on the public address so that its invitation contains that address.
 

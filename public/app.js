@@ -221,7 +221,10 @@ async function save() {
   } catch (error) {
     if (error.status === 409) return openLink()
     if (error.status === 404) return unavailable(error)
-    stage('error', 'Still here', 'Your photos are still on this screen. Check your connection and try saving again.')
+    const message = error.status === 503 ? 'Photo sharing isn’t set up yet. The site owner needs to connect storage on Vercel.' :
+      error.status === 413 ? 'These photos are too large to share. Try another set.' :
+      'Your photos are still on this screen. Check your connection and try saving again.'
+    stage('error', 'Still here', message)
     controls(actions, primary('Try again', save), button('Retake', setup))
   }
 }

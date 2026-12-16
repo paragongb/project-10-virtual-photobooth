@@ -1,12 +1,12 @@
 const paper = document.querySelector('#paper')
 const heartPath = 'M50 91 C37 79 4 58 4 31 C4 3 38 1 50 23 C62 1 96 3 96 31 C96 58 63 79 50 91Z'
-const heart = '<svg class="heart" viewBox="0 0 100 100" aria-hidden="true"><path d="' + heartPath + '"/></svg>'
+const poseGuide = '<svg class="guide" viewBox="0 0 100 100" aria-hidden="true"><path d="' + heartPath + '"/></svg>'
 
 export function sample() {
   paper.className = 'paper sample'
   paper.setAttribute('aria-label', 'A black cat and a white cat posing together in four snapshots')
   paper.innerHTML = Array.from({ length:4 }, (_, i) =>
-    '<div class="frame" style="--pos:' + (i * 100 / 3) + '%">' + (i === 0 ? heart : '') + '</div>'
+    '<div class="frame" style="--pos:' + (i * 100 / 3) + '%"></div>'
   ).join('')
 }
 
@@ -32,13 +32,12 @@ export function render(left, right, video = null, active = -1) {
     const a = cell(left[i], 'Left', i)
     const b = cell(right[i], 'Right', i)
     frame.append(a, b)
-    if (i === 0 && left[i] && right[i]) frame.insertAdjacentHTML('beforeend', heart)
     if (i === active) {
       const current = left[i] ? b : a
       current.classList.add('live')
       if (video) {
         current.append(video)
-        if (i === 0) frame.insertAdjacentHTML('beforeend', heart.replace('class="heart"', 'class="heart guide"'))
+        if (i === 0) frame.insertAdjacentHTML('beforeend', poseGuide)
       }
       if (!left[i]) b.innerHTML = '<span class="wait-label">their half</span>'
       frame.insertAdjacentHTML('beforeend', '<div class="marker">' + (i+1) + '/4</div><div class="count"></div>')
@@ -94,11 +93,6 @@ export async function download() {
   ctx.fillStyle = '#fffefa'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   images.forEach((image, i) => ctx.drawImage(image, 68 + i%2 * 560, 68 + Math.floor(i/2) * 601, 560, 560))
-  ctx.translate(628, 483)
-  ctx.rotate(-Math.PI/30)
-  ctx.translate(-50, -50)
-  ctx.fillStyle = '#dc3028'
-  ctx.fill(new Path2D(heartPath))
   const a = document.createElement('a')
   a.href = canvas.toDataURL('image/png')
   a.download = 'other-half.png'
